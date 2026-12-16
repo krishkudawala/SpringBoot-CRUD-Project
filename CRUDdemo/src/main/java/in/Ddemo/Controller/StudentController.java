@@ -2,10 +2,11 @@ package in.Ddemo.Controller;
 
 import in.Ddemo.Entity.Student;
 import in.Ddemo.Service.StudentService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/students")
@@ -18,11 +19,49 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    public String createStudent(@RequestBody Student student){
+    public ResponseEntity<Student> createStudent(@RequestBody Student student){
          Student createStudent=studentService.creatstudent(student);
-
-
-         return "created";
+         return ResponseEntity.status(HttpStatus.CREATED).body(createStudent);
     }
 
+    @GetMapping("/get/{id}")
+    public ResponseEntity<Student> getStudent(@PathVariable Long id){
+         Student studentres= studentService.getStudent(id);
+         if (studentres==null){
+             return ResponseEntity.notFound().build();
+         }
+         return ResponseEntity.ok(studentres);
+    }
+
+
+    @GetMapping("/getAll")
+    public ResponseEntity<List<Student>> getAllStudent(Long id){
+         List<Student> studentlist= studentService.getAllStudent();
+         if (studentlist.isEmpty()){
+             return ResponseEntity.notFound().build();
+         }
+         return ResponseEntity.ok(studentlist);
+    }
+
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Student> updateStudent(@PathVariable Long id,
+                                                 @RequestBody Student studentReq
+                                                 ){
+        Student student= studentService.updateStudent(id,studentReq);
+
+        if (student==null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(student);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> delete(@PathVariable Long id){
+        Boolean isDeleted =studentService.delete(id);
+        if (!isDeleted){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Record Delete");
+    }
 }
