@@ -2,6 +2,11 @@ package in.Ddemo.Controller;
 
 import in.Ddemo.Entity.Student;
 import in.Ddemo.Service.StudentService;
+import in.Ddemo.dto.CreateStudentRequestDto;
+import in.Ddemo.dto.CreateStudentResponseDto;
+import in.Ddemo.dto.UpdateStudentResponseDto;
+import in.Ddemo.dto.UpdateStudentResquestDto;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,15 +24,18 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
+    public ResponseEntity<CreateStudentResponseDto> createStudent(
+          @Valid @RequestBody CreateStudentRequestDto studentRequestDto){
 
-         Student createStudent=studentService.creatstudent(student);
+         CreateStudentResponseDto createStudent=studentService.creatstudent(studentRequestDto);
          return ResponseEntity.status(HttpStatus.CREATED).body(createStudent);
     }
 
     @GetMapping("/get")
-    public ResponseEntity<Student> getStudent(@RequestParam Long id){
-         Student studentres= studentService.getStudent(id);
+    public ResponseEntity<CreateStudentResponseDto> getStudent(@RequestParam Long id){
+
+        CreateStudentResponseDto studentres=studentService.getStudent(id);
+
          if (studentres==null){
              return ResponseEntity.notFound().build();
          }
@@ -36,8 +44,8 @@ public class StudentController {
 
 
     @GetMapping("/getAll")
-    public ResponseEntity<List<Student>> getAllStudent(Long id){
-         List<Student> studentlist= studentService.getAllStudent();
+    public ResponseEntity<List<CreateStudentResponseDto>> getAllStudent(Long id){
+         List<CreateStudentResponseDto> studentlist= studentService.getAllStudent();
          if (studentlist.isEmpty()){
              return ResponseEntity.notFound().build();
          }
@@ -46,10 +54,10 @@ public class StudentController {
 
 
     @PutMapping("/update")
-    public ResponseEntity<Student> updateStudent(@RequestParam Long id,
-                                                 @RequestBody Student studentReq
+    public ResponseEntity<UpdateStudentResponseDto> updateStudent(@RequestParam Long id,
+                                                 @RequestBody UpdateStudentResquestDto studentReq
                                                  ){
-        Student student= studentService.updateStudent(id,studentReq);
+        UpdateStudentResponseDto student= studentService.updateStudent(id,studentReq);
 
         if (student==null){
             return ResponseEntity.notFound().build();
